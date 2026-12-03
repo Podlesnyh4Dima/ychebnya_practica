@@ -1,0 +1,18 @@
+ constraint_kind | count 
+-----------------+-------
+ CHECK           |    39
+ FOREIGN KEY     |    36
+ PRIMARY KEY     |    20
+ UNIQUE          |    14
+(4 rows)
+
+ indexes 
+---------
+      51
+(1 row)
+
+ columns 
+---------
+     117
+(1 row)
+

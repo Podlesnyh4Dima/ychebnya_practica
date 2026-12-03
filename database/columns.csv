@@ -1,0 +1,118 @@
+table_name,ordinal_position,column_name,data_type,udt_name,character_maximum_length,numeric_precision,numeric_scale,is_nullable,is_identity
+build,1,build_id,bigint,int8,,64,0,NO,YES
+build,2,project_id,bigint,int8,,64,0,NO,NO
+build,3,version,character varying,varchar,40,,,NO,NO
+build,4,build_type,character varying,varchar,20,,,NO,NO
+build,5,platform,character varying,varchar,20,,,NO,NO
+build,6,commit_hash,character varying,varchar,64,,,NO,NO
+build,7,created_at,timestamp with time zone,timestamptz,,,,NO,NO
+defect,1,defect_id,bigint,int8,,64,0,NO,YES
+defect,2,project_id,bigint,int8,,64,0,NO,NO
+defect,3,build_id,bigint,int8,,64,0,NO,NO
+defect,4,reporter_id,bigint,int8,,64,0,NO,NO
+defect,5,task_id,bigint,int8,,64,0,YES,NO
+defect,6,severity,character varying,varchar,20,,,NO,NO
+defect,7,status,character varying,varchar,20,,,NO,NO
+defect,8,created_at,timestamp with time zone,timestamptz,,,,NO,NO
+employee,1,employee_id,bigint,int8,,64,0,NO,YES
+employee,2,full_name,character varying,varchar,200,,,NO,NO
+employee,3,role_id,bigint,int8,,64,0,NO,NO
+employee,4,hire_date,date,date,,,,NO,NO
+employee,5,is_active,boolean,bool,,,,NO,NO
+game_project,1,project_id,bigint,int8,,64,0,NO,YES
+game_project,2,title,character varying,varchar,200,,,NO,NO
+game_project,3,genre,character varying,varchar,100,,,NO,NO
+game_project,4,monetization_model,character varying,varchar,30,,,NO,NO
+game_project,5,producer_id,bigint,int8,,64,0,NO,NO
+game_project,6,current_stage_id,bigint,int8,,64,0,NO,NO
+game_project,7,start_date,date,date,,,,NO,NO
+leaderboard_entry,1,project_id,bigint,int8,,64,0,NO,NO
+leaderboard_entry,2,event_id,bigint,int8,,64,0,NO,NO
+leaderboard_entry,3,player_id,bigint,int8,,64,0,NO,NO
+leaderboard_entry,4,score,bigint,int8,,64,0,NO,NO
+liveops_event,1,event_id,bigint,int8,,64,0,NO,YES
+liveops_event,2,project_id,bigint,int8,,64,0,NO,NO
+liveops_event,3,name,character varying,varchar,150,,,NO,NO
+liveops_event,4,type,character varying,varchar,30,,,NO,NO
+liveops_event,5,start_date,timestamp with time zone,timestamptz,,,,NO,NO
+liveops_event,6,end_date,timestamp with time zone,timestamptz,,,,NO,NO
+liveops_event,7,hypothesis,text,text,,,,NO,NO
+metric_snapshot,1,snapshot_id,bigint,int8,,64,0,NO,YES
+metric_snapshot,2,project_id,bigint,int8,,64,0,NO,NO
+metric_snapshot,3,publication_id,bigint,int8,,64,0,YES,NO
+metric_snapshot,4,period_start,date,date,,,,NO,NO
+metric_snapshot,5,period_end,date,date,,,,NO,NO
+metric_snapshot,6,d1,numeric,numeric,,7,6,YES,NO
+metric_snapshot,7,d7,numeric,numeric,,7,6,YES,NO
+metric_snapshot,8,arpu,numeric,numeric,,16,4,YES,NO
+metric_snapshot,9,arppu,numeric,numeric,,16,4,YES,NO
+metric_snapshot,10,cpi,numeric,numeric,,16,4,YES,NO
+metric_snapshot,11,ltv,numeric,numeric,,16,4,YES,NO
+metric_snapshot,12,roi,numeric,numeric,,16,6,YES,NO
+player,1,player_id,bigint,int8,,64,0,NO,YES
+player,2,project_id,bigint,int8,,64,0,NO,NO
+player,3,channel_id,bigint,int8,,64,0,YES,NO
+player,4,install_date,date,date,,,,NO,NO
+player,5,country,character,bpchar,2,,,NO,NO
+player,6,install_cost,numeric,numeric,,12,2,NO,NO
+player_activity,1,player_id,bigint,int8,,64,0,NO,NO
+player_activity,2,activity_date,date,date,,,,NO,NO
+product,1,product_id,bigint,int8,,64,0,NO,YES
+product,2,project_id,bigint,int8,,64,0,NO,NO
+product,3,name,character varying,varchar,150,,,NO,NO
+product,4,price,numeric,numeric,,12,2,NO,NO
+product,5,kind,character varying,varchar,30,,,NO,NO
+publication,1,publication_id,bigint,int8,,64,0,NO,YES
+publication,2,project_id,bigint,int8,,64,0,NO,NO
+publication,3,build_id,bigint,int8,,64,0,NO,NO
+publication,4,channel_id,bigint,int8,,64,0,NO,NO
+publication,5,region,character varying,varchar,10,,,NO,NO
+publication,6,kind,character varying,varchar,20,,,NO,NO
+publication,7,published_at,timestamp with time zone,timestamptz,,,,NO,NO
+purchase,1,purchase_id,bigint,int8,,64,0,NO,YES
+purchase,2,project_id,bigint,int8,,64,0,NO,NO
+purchase,3,player_id,bigint,int8,,64,0,NO,NO
+purchase,4,product_id,bigint,int8,,64,0,NO,NO
+purchase,5,purchase_date,timestamp with time zone,timestamptz,,,,NO,NO
+purchase,6,amount,numeric,numeric,,12,2,NO,NO
+reward_item,1,item_id,bigint,int8,,64,0,NO,YES
+reward_item,2,project_id,bigint,int8,,64,0,NO,NO
+reward_item,3,name,character varying,varchar,150,,,NO,NO
+reward_item,4,weight,integer,int4,,32,0,NO,NO
+reward_item,5,is_rare,boolean,bool,,,,NO,NO
+role,1,role_id,bigint,int8,,64,0,NO,YES
+role,2,name,character varying,varchar,100,,,NO,NO
+role,3,department,character varying,varchar,100,,,NO,NO
+sprint,1,sprint_id,bigint,int8,,64,0,NO,YES
+sprint,2,project_id,bigint,int8,,64,0,NO,NO
+sprint,3,number,integer,int4,,32,0,NO,NO
+sprint,4,start_date,date,date,,,,NO,NO
+sprint,5,end_date,date,date,,,,NO,NO
+sprint,6,capacity_hours,integer,int4,,32,0,NO,NO
+stage,1,stage_id,bigint,int8,,64,0,NO,YES
+stage,2,name,character varying,varchar,100,,,NO,NO
+stage,3,seq_no,smallint,int2,,16,0,NO,NO
+stage,4,exit_criteria,text,text,,,,NO,NO
+stage_gate_decision,1,decision_id,bigint,int8,,64,0,NO,YES
+stage_gate_decision,2,project_id,bigint,int8,,64,0,NO,NO
+stage_gate_decision,3,stage_id,bigint,int8,,64,0,NO,NO
+stage_gate_decision,4,decided_by,bigint,int8,,64,0,NO,NO
+stage_gate_decision,5,decision_date,timestamp with time zone,timestamptz,,,,NO,NO
+stage_gate_decision,6,result,character varying,varchar,10,,,NO,NO
+stage_gate_decision,7,comment,text,text,,,,NO,NO
+store_channel,1,channel_id,bigint,int8,,64,0,NO,YES
+store_channel,2,name,character varying,varchar,100,,,NO,NO
+store_channel,3,commission_rate,numeric,numeric,,5,4,NO,NO
+task,1,task_id,bigint,int8,,64,0,NO,YES
+task,2,project_id,bigint,int8,,64,0,NO,NO
+task,3,stage_id,bigint,int8,,64,0,NO,NO
+task,4,sprint_id,bigint,int8,,64,0,YES,NO
+task,5,assignee_id,bigint,int8,,64,0,NO,NO
+task,6,title,character varying,varchar,200,,,NO,NO
+task,7,duration_days,integer,int4,,32,0,NO,NO
+task,8,cost_hours,integer,int4,,32,0,NO,NO
+task,9,priority_value,integer,int4,,32,0,NO,NO
+task,10,status,character varying,varchar,20,,,NO,NO
+task_dependency,1,project_id,bigint,int8,,64,0,NO,NO
+task_dependency,2,task_id,bigint,int8,,64,0,NO,NO
+task_dependency,3,predecessor_id,bigint,int8,,64,0,NO,NO

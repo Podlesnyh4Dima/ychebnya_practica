@@ -1,0 +1,23 @@
+J01_metrics PASS
+J02_negative_spend FAIL java.lang.AssertionError: Expected IllegalArgumentException
+J03_zero_spend FAIL java.lang.AssertionError: Unexpected result
+J04_empty_cohort PASS
+J05_window FAIL java.lang.AssertionError: Unexpected result
+J06_duplicate_install FAIL java.lang.AssertionError: Expected IllegalArgumentException
+J07_invalid_amount FAIL java.lang.AssertionError: Expected IllegalArgumentException
+J08_cpm PASS
+J09_cycle PASS
+J10_unknown_predecessor PASS
+J11_empty_graph PASS
+J12_knapsack_exhaustive PASS
+J13_negative_capacity PASS
+J14_guarantee PASS
+J15_invalid_weights FAIL java.lang.AssertionError: Expected IllegalArgumentException
+J16_invalid_counter FAIL java.lang.AssertionError: Expected IllegalArgumentException
+J17_invalid_random FAIL java.lang.AssertionError: Expected IllegalArgumentException
+J18_reward_boundary PASS
+J19_top_sort PASS
+J20_top_tie PASS
+J21_top_empty PASS
+METRICS 1.000000000000 0.500000000000 564.388679222368 56.438867922237
+TOTAL 13 passed; 8 failed

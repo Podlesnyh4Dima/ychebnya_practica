@@ -1,0 +1,101 @@
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+ check_statement 
+-----------------
+ 
+(1 row)
+
+          scenario          | result | actual_state 
+----------------------------+--------+--------------
+ S01_duplicate_activity     | PASS   | 23505
+ S02_unknown_player         | PASS   | 23503
+ S03_zero_hours             | PASS   | 23514
+ S04_negative_amount        | PASS   | 23514
+ S05_invalid_retention      | PASS   | 23514
+ S06_self_dependency        | PASS   | 23514
+ S07_cross_project_purchase | PASS   | 23503
+ S08_cross_project_sprint   | PASS   | 23503
+ S09_ratio_with_zero_cpi    | PASS   | 23514
+ S10_ratio_with_unknown_cpi | PASS   | 23514
+ S11_nonfinite_amount       | PASS   | 23514
+ S12_zero_cpi_without_ratio | PASS   | SUCCESS
+ S13_task_without_sprint    | PASS   | SUCCESS
+ S14_duplicate_leaderboard  | PASS   | 23505
+(14 rows)
+
+ passed | failed 
+--------+--------
+     14 |      0
+(1 row)
+
+DO
+ROLLBACK

@@ -1,7 +1,6 @@
 import heapq
 import random
 
-
 def top_k(scores, k):
     if k <= 0:
         return []
@@ -16,7 +15,6 @@ def top_k(scores, k):
 
     return [(-player, score) for score, player in sorted(heap, reverse=True)]
 
-
 def main():
     rng = random.Random(5)
     scores = [(player, rng.randint(0, 1000)) for player in range(1, 9)]
@@ -29,7 +27,6 @@ def main():
 
     for place, (player, score) in enumerate(result, 1):
         print(f"{place}. Игрок {player}, очки {score}")
-
 
 if __name__ == "__main__":
     main()

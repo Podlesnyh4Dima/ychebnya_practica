@@ -1,0 +1,27 @@
+J01_metrics PASS
+J02_negative_spend PASS
+J03_zero_spend PASS
+J04_empty_cohort PASS
+J05_window PASS
+J06_duplicate_install PASS
+J07_invalid_amount PASS
+J08_cpm PASS
+J09_cycle PASS
+J10_unknown_predecessor PASS
+J11_empty_graph PASS
+J12_knapsack_exhaustive PASS
+J13_negative_capacity PASS
+J14_guarantee PASS
+J15_invalid_weights PASS
+J16_invalid_counter PASS
+J17_invalid_random PASS
+J18_reward_boundary PASS
+J19_top_sort PASS
+J20_top_tie PASS
+J21_top_empty PASS
+METRICS 1.000000000000 0.500000000000 564.388679222368 56.438867922237
+CPM 5 2 A,B
+SPRINT 4 3 B
+REWARD R true 0
+TOP 1:10,2:10
+TOTAL 21 passed; 0 failed

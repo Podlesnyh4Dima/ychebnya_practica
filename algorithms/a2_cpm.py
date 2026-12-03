@@ -1,6 +1,5 @@
 from collections import deque
 
-
 def critical_path(tasks):
     successors = {task: [] for task in tasks}
     degree = {task: 0 for task in tasks}
@@ -54,7 +53,6 @@ def critical_path(tasks):
 
     return order, es, ef, ls, lf, slack, path, total
 
-
 def main():
     tasks = {
         "Техническое задание": (5, []),
@@ -87,7 +85,6 @@ def main():
     for task in order:
         print(f"{task:<28}{es[task]:>4}{ef[task]:>5}"
               f"{ls[task]:>5}{lf[task]:>5}{slack[task]:>8}")
-
 
 if __name__ == "__main__":
     main()

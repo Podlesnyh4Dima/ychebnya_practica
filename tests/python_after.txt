@@ -1,0 +1,27 @@
+test_P01_metrics_known_cohort (test_algorithms.AlgorithmTests.test_P01_metrics_known_cohort) ... ok
+test_P02_retention_mature_users_and_duplicate_sessions (test_algorithms.AlgorithmTests.test_P02_retention_mature_users_and_duplicate_sessions) ... ok
+test_P03_empty_cohort (test_algorithms.AlgorithmTests.test_P03_empty_cohort) ... ok
+test_P04_negative_spend (test_algorithms.AlgorithmTests.test_P04_negative_spend) ... ok
+test_P05_observation_window (test_algorithms.AlgorithmTests.test_P05_observation_window) ... ok
+test_P06_zero_spend_ratio_is_undefined (test_algorithms.AlgorithmTests.test_P06_zero_spend_ratio_is_undefined) ... ok
+test_P07_duplicate_install (test_algorithms.AlgorithmTests.test_P07_duplicate_install) ... ok
+test_P08_invalid_purchase (test_algorithms.AlgorithmTests.test_P08_invalid_purchase) ... ok
+test_P09_critical_path_and_slack (test_algorithms.AlgorithmTests.test_P09_critical_path_and_slack) ... ok
+test_P10_cycle (test_algorithms.AlgorithmTests.test_P10_cycle) ... ok
+test_P11_unknown_predecessor_and_zero_duration (test_algorithms.AlgorithmTests.test_P11_unknown_predecessor_and_zero_duration) ... ok
+test_P12_empty_graph (test_algorithms.AlgorithmTests.test_P12_empty_graph) ... ok
+test_P13_knapsack_against_exhaustive_search (test_algorithms.AlgorithmTests.test_P13_knapsack_against_exhaustive_search) ... ok
+test_P14_negative_capacity (test_algorithms.AlgorithmTests.test_P14_negative_capacity) ... ok
+test_P15_greedy_zero_cost (test_algorithms.AlgorithmTests.test_P15_greedy_zero_cost) ... ok
+test_P16_guarantee_and_counter (test_algorithms.AlgorithmTests.test_P16_guarantee_and_counter) ... ok
+test_P17_invalid_reward_weights (test_algorithms.AlgorithmTests.test_P17_invalid_reward_weights) ... ok
+test_P18_invalid_drop_parameters (test_algorithms.AlgorithmTests.test_P18_invalid_drop_parameters) ... ok
+test_P19_weight_boundary (test_algorithms.AlgorithmTests.test_P19_weight_boundary) ... ok
+test_P20_leaderboard_against_sort (test_algorithms.AlgorithmTests.test_P20_leaderboard_against_sort) ... ok
+test_P21_leaderboard_ties (test_algorithms.AlgorithmTests.test_P21_leaderboard_ties) ... ok
+test_P22_leaderboard_empty_and_nonpositive_k (test_algorithms.AlgorithmTests.test_P22_leaderboard_empty_and_nonpositive_k) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.009s
+
+OK

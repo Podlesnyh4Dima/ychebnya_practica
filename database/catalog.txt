@@ -1,0 +1,98 @@
+                                 version                                 
+-------------------------------------------------------------------------
+ PostgreSQL 18.4 on x86_64-windows, compiled by msvc-19.44.35226, 64-bit
+(1 row)
+
+     table_name      
+---------------------
+ build
+ defect
+ employee
+ game_project
+ leaderboard_entry
+ liveops_event
+ metric_snapshot
+ player
+ player_activity
+ product
+ publication
+ purchase
+ reward_item
+ role
+ sprint
+ stage
+ stage_gate_decision
+ store_channel
+ task
+ task_dependency
+(20 rows)
+
+ constraint_kind | constraint_count 
+-----------------+------------------
+ CHECK           |               39
+ FOREIGN KEY     |               36
+ PRIMARY KEY     |               20
+ UNIQUE          |               14
+(4 rows)
+
+      tablename      |                    indexname                    |                                                                  indexdef                                                                  
+---------------------+-------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------------------
+ build               | build_pkey                                      | CREATE UNIQUE INDEX build_pkey ON studio.build USING btree (build_id)
+ build               | build_project_id_build_id_key                   | CREATE UNIQUE INDEX build_project_id_build_id_key ON studio.build USING btree (project_id, build_id)
+ build               | build_project_id_version_platform_key           | CREATE UNIQUE INDEX build_project_id_version_platform_key ON studio.build USING btree (project_id, version, platform)
+ defect              | defect_pkey                                     | CREATE UNIQUE INDEX defect_pkey ON studio.defect USING btree (defect_id)
+ defect              | ix_defect_build_status                          | CREATE INDEX ix_defect_build_status ON studio.defect USING btree (build_id, status)
+ employee            | employee_pkey                                   | CREATE UNIQUE INDEX employee_pkey ON studio.employee USING btree (employee_id)
+ employee            | ix_employee_role                                | CREATE INDEX ix_employee_role ON studio.employee USING btree (role_id)
+ game_project        | game_project_pkey                               | CREATE UNIQUE INDEX game_project_pkey ON studio.game_project USING btree (project_id)
+ game_project        | ix_project_producer                             | CREATE INDEX ix_project_producer ON studio.game_project USING btree (producer_id)
+ leaderboard_entry   | ix_leaderboard_player                           | CREATE INDEX ix_leaderboard_player ON studio.leaderboard_entry USING btree (project_id, player_id)
+ leaderboard_entry   | ix_leaderboard_top                              | CREATE INDEX ix_leaderboard_top ON studio.leaderboard_entry USING btree (event_id, score DESC, player_id)
+ leaderboard_entry   | leaderboard_entry_pkey                          | CREATE UNIQUE INDEX leaderboard_entry_pkey ON studio.leaderboard_entry USING btree (event_id, player_id)
+ liveops_event       | ix_event_dates                                  | CREATE INDEX ix_event_dates ON studio.liveops_event USING btree (project_id, start_date, end_date)
+ liveops_event       | liveops_event_pkey                              | CREATE UNIQUE INDEX liveops_event_pkey ON studio.liveops_event USING btree (event_id)
+ liveops_event       | liveops_event_project_id_event_id_key           | CREATE UNIQUE INDEX liveops_event_project_id_event_id_key ON studio.liveops_event USING btree (project_id, event_id)
+ metric_snapshot     | ix_snapshot_period                              | CREATE INDEX ix_snapshot_period ON studio.metric_snapshot USING btree (project_id, period_start, period_end)
+ metric_snapshot     | metric_snapshot_pkey                            | CREATE UNIQUE INDEX metric_snapshot_pkey ON studio.metric_snapshot USING btree (snapshot_id)
+ player              | ix_player_cohort                                | CREATE INDEX ix_player_cohort ON studio.player USING btree (project_id, install_date)
+ player              | player_pkey                                     | CREATE UNIQUE INDEX player_pkey ON studio.player USING btree (player_id)
+ player              | player_project_id_player_id_key                 | CREATE UNIQUE INDEX player_project_id_player_id_key ON studio.player USING btree (project_id, player_id)
+ player_activity     | player_activity_pkey                            | CREATE UNIQUE INDEX player_activity_pkey ON studio.player_activity USING btree (player_id, activity_date)
+ product             | product_pkey                                    | CREATE UNIQUE INDEX product_pkey ON studio.product USING btree (product_id)
+ product             | product_project_id_product_id_key               | CREATE UNIQUE INDEX product_project_id_product_id_key ON studio.product USING btree (project_id, product_id)
+ publication         | ix_publication_channel                          | CREATE INDEX ix_publication_channel ON studio.publication USING btree (channel_id)
+ publication         | publication_build_id_channel_id_region_kind_key | CREATE UNIQUE INDEX publication_build_id_channel_id_region_kind_key ON studio.publication USING btree (build_id, channel_id, region, kind)
+ publication         | publication_pkey                                | CREATE UNIQUE INDEX publication_pkey ON studio.publication USING btree (publication_id)
+ publication         | publication_project_id_publication_id_key       | CREATE UNIQUE INDEX publication_project_id_publication_id_key ON studio.publication USING btree (project_id, publication_id)
+ purchase            | ix_purchase_player_date                         | CREATE INDEX ix_purchase_player_date ON studio.purchase USING btree (player_id, purchase_date)
+ purchase            | ix_purchase_product                             | CREATE INDEX ix_purchase_product ON studio.purchase USING btree (project_id, product_id)
+ purchase            | purchase_pkey                                   | CREATE UNIQUE INDEX purchase_pkey ON studio.purchase USING btree (purchase_id)
+ reward_item         | ix_reward_project                               | CREATE INDEX ix_reward_project ON studio.reward_item USING btree (project_id, is_rare)
+ reward_item         | reward_item_pkey                                | CREATE UNIQUE INDEX reward_item_pkey ON studio.reward_item USING btree (item_id)
+ role                | role_name_key                                   | CREATE UNIQUE INDEX role_name_key ON studio.role USING btree (name)
+ role                | role_pkey                                       | CREATE UNIQUE INDEX role_pkey ON studio.role USING btree (role_id)
+ sprint              | sprint_pkey                                     | CREATE UNIQUE INDEX sprint_pkey ON studio.sprint USING btree (sprint_id)
+ sprint              | sprint_project_id_number_key                    | CREATE UNIQUE INDEX sprint_project_id_number_key ON studio.sprint USING btree (project_id, number)
+ sprint              | sprint_project_id_sprint_id_key                 | CREATE UNIQUE INDEX sprint_project_id_sprint_id_key ON studio.sprint USING btree (project_id, sprint_id)
+ stage               | stage_name_key                                  | CREATE UNIQUE INDEX stage_name_key ON studio.stage USING btree (name)
+ stage               | stage_pkey                                      | CREATE UNIQUE INDEX stage_pkey ON studio.stage USING btree (stage_id)
+ stage               | stage_seq_no_key                                | CREATE UNIQUE INDEX stage_seq_no_key ON studio.stage USING btree (seq_no)
+ stage_gate_decision | ix_gate_project_date                            | CREATE INDEX ix_gate_project_date ON studio.stage_gate_decision USING btree (project_id, decision_date)
+ stage_gate_decision | stage_gate_decision_pkey                        | CREATE UNIQUE INDEX stage_gate_decision_pkey ON studio.stage_gate_decision USING btree (decision_id)
+ store_channel       | store_channel_name_key                          | CREATE UNIQUE INDEX store_channel_name_key ON studio.store_channel USING btree (name)
+ store_channel       | store_channel_pkey                              | CREATE UNIQUE INDEX store_channel_pkey ON studio.store_channel USING btree (channel_id)
+ task                | ix_task_assignee                                | CREATE INDEX ix_task_assignee ON studio.task USING btree (assignee_id)
+ task                | ix_task_project_status                          | CREATE INDEX ix_task_project_status ON studio.task USING btree (project_id, status)
+ task                | ix_task_sprint                                  | CREATE INDEX ix_task_sprint ON studio.task USING btree (project_id, sprint_id)
+ task                | task_pkey                                       | CREATE UNIQUE INDEX task_pkey ON studio.task USING btree (task_id)
+ task                | task_project_id_task_id_key                     | CREATE UNIQUE INDEX task_project_id_task_id_key ON studio.task USING btree (project_id, task_id)
+ task_dependency     | ix_dependency_predecessor                       | CREATE INDEX ix_dependency_predecessor ON studio.task_dependency USING btree (project_id, predecessor_id)
+ task_dependency     | task_dependency_pkey                            | CREATE UNIQUE INDEX task_dependency_pkey ON studio.task_dependency USING btree (task_id, predecessor_id)
+(51 rows)
+
+ event_id | player_id | score 
+----------+-----------+-------
+        1 |         1 |   100
+        1 |         2 |    80
+(2 rows)
+

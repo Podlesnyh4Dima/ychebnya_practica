@@ -1,0 +1,12 @@
+__pycache__/
+*.class
+tests/build/
+tests/.jdk-path
+.tools/
+*.dump
+*.backup
+.env
+pgpass.conf
+database/.runtime-path
+database/pgdata/
+/test.docx

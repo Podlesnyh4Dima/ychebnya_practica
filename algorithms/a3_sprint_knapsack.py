@@ -1,4 +1,6 @@
 def knapsack(items, capacity):
+    if not isinstance(capacity, int) or capacity < 0:
+        raise ValueError("Ёмкость должна быть неотрицательным целым числом")
     best = [0] * (capacity + 1)
     selected = [[False] * (capacity + 1) for _ in items]
 
@@ -20,8 +22,11 @@ def knapsack(items, capacity):
     result.reverse()
     return best[capacity], result, capacity - hours
 
-
 def greedy(items, capacity):
+    if not isinstance(capacity, int) or capacity < 0:
+        raise ValueError("Ёмкость должна быть неотрицательным целым числом")
+    if any(cost <= 0 for _, cost, _ in items):
+        raise ValueError("Трудоёмкость должна быть положительной")
     ordered = sorted(items, key=lambda item: item[2] / item[1], reverse=True)
     result, value, used = [], 0, 0
 
@@ -34,7 +39,6 @@ def greedy(items, capacity):
             used += cost
 
     return value, result, used
-
 
 def main():
     backlog = [
@@ -57,7 +61,6 @@ def main():
         print(f"{title}: ценность {value}, занято {hours} из {capacity} ч")
         for task in tasks:
             print(" -", task)
-
 
 if __name__ == "__main__":
     main()

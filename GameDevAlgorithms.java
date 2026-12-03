@@ -25,15 +25,26 @@ public final class GameDevAlgorithms {
                             double minD1, double minD7, double minRoi) {}
     public record BetaResult(double d1, double d7, double conversion,
                              double arpu, double arppu, double cpi,
-                             double arpdau, double ltv, double roi,
+                             double arpdau, double ltv, Double roi,
                              boolean go, List<String> failedCriteria) {}
 
     public static final class BetaMetricsAlgorithm
             extends UseCase<BetaInput, BetaResult> {
         @Override
         protected BetaResult calculate(BetaInput in) {
+            if (!Double.isFinite(in.spend()) || in.spend() < 0 || in.lastDay() < 0)
+                throw new IllegalArgumentException("Некорректные расходы или день наблюдения");
+            if (!Double.isFinite(in.minD1()) || in.minD1() < 0 || in.minD1() > 1
+                    || !Double.isFinite(in.minD7()) || in.minD7() < 0 || in.minD7() > 1
+                    || !Double.isFinite(in.minRoi()) || in.minRoi() < 0)
+                throw new IllegalArgumentException("Некорректные пороги метрик");
             Map<Integer, Integer> cohort = new HashMap<>();
-            for (Install x : in.installs()) cohort.put(x.playerId(), x.day());
+            for (Install x : in.installs()) {
+                if (x.day() < 0 || x.day() > in.lastDay())
+                    throw new IllegalArgumentException("Дата установки вне периода наблюдения");
+                if (cohort.putIfAbsent(x.playerId(), x.day()) != null)
+                    throw new IllegalArgumentException("Повторная установка пользователя в когорте");
+            }
             if (cohort.isEmpty()) throw new IllegalArgumentException("Пустая когорта");
 
             double d1 = retention(in, cohort, 1);
@@ -41,14 +52,18 @@ public final class GameDevAlgorithms {
             Set<Integer> payers = new HashSet<>();
             double revenue = 0;
             for (Purchase p : in.purchases()) {
-                if (cohort.containsKey(p.playerId())) {
+                if (!Double.isFinite(p.amount()) || p.amount() <= 0)
+                    throw new IllegalArgumentException("Сумма покупки должна быть конечной и положительной");
+                Integer installDay = cohort.get(p.playerId());
+                if (installDay != null && p.day() >= installDay && p.day() <= in.lastDay()) {
                     payers.add(p.playerId());
                     revenue += p.amount();
                 }
             }
             Set<String> activeDays = new HashSet<>();
             for (Session s : in.sessions()) {
-                if (cohort.containsKey(s.playerId()))
+                Integer installDay = cohort.get(s.playerId());
+                if (installDay != null && s.day() >= installDay && s.day() <= in.lastDay())
                     activeDays.add(s.playerId() + ":" + s.day());
             }
 
@@ -62,12 +77,13 @@ public final class GameDevAlgorithms {
             double ltv = arpdau;
             for (int day = 1; day <= 90; day++)
                 ltv += arpdau * d1 * Math.pow(day, -alpha);
-            double roi = cpi == 0 ? Double.POSITIVE_INFINITY : ltv / cpi;
+            Double roi = cpi == 0 ? null : ltv / cpi;
 
             List<String> failed = new ArrayList<>();
             if (d1 < in.minD1()) failed.add("D1 ниже порога");
             if (d7 < in.minD7()) failed.add("D7 ниже порога");
-            if (roi < in.minRoi()) failed.add("ROI ниже порога");
+            if (roi == null) failed.add("LTV/CPI не определён");
+            else if (roi < in.minRoi()) failed.add("LTV/CPI ниже порога");
             return new BetaResult(d1, d7, (double) payers.size() / users,
                     arpu, arppu, cpi, arpdau, ltv, roi, failed.isEmpty(),
                     List.copyOf(failed));
@@ -76,7 +92,7 @@ public final class GameDevAlgorithms {
         private double retention(BetaInput in, Map<Integer, Integer> cohort, int day) {
             Set<Integer> mature = new HashSet<>();
             for (var entry : cohort.entrySet())
-                if (entry.getValue() + day <= in.lastDay()) mature.add(entry.getKey());
+                if ((long) entry.getValue() + day <= in.lastDay()) mature.add(entry.getKey());
             if (mature.isEmpty()) return 0;
             Set<Integer> returned = new HashSet<>();
             for (Session s : in.sessions()) {
@@ -193,9 +209,11 @@ public final class GameDevAlgorithms {
         if (items.isEmpty()) throw new IllegalArgumentException("Таблица наград пуста");
         List<Double> cumulative = new ArrayList<>(); double total = 0;
         for (WeightedReward item : items) {
-            if (item.weight() <= 0) throw new IllegalArgumentException("Вес должен быть положительным");
+            if (!Double.isFinite(item.weight()) || item.weight() <= 0)
+                throw new IllegalArgumentException("Вес должен быть конечным и положительным");
             total += item.weight(); cumulative.add(total);
         }
+        if (!Double.isFinite(total)) throw new IllegalArgumentException("Суммарный вес должен быть конечным");
         return new RewardTable(List.copyOf(items), List.copyOf(cumulative), total);
     }
     public record DropInput(RewardTable rare, RewardTable common, int failureCount,
@@ -207,7 +225,15 @@ public final class GameDevAlgorithms {
             extends UseCase<DropInput, DropResult> {
         @Override
         protected DropResult calculate(DropInput in) {
-            double chance = in.failureCount() + 1 >= in.guarantee() ? 1
+            if (in.failureCount() < 0 || in.start() < 0 || in.guarantee() <= in.start())
+                throw new IllegalArgumentException("Некорректный счётчик или порог гарантии");
+            if (!Double.isFinite(in.baseChance()) || in.baseChance() < 0 || in.baseChance() > 1
+                    || !Double.isFinite(in.stepChance()) || in.stepChance() < 0)
+                throw new IllegalArgumentException("Недопустимые параметры вероятности");
+            if (!Double.isFinite(in.chanceRoll()) || in.chanceRoll() < 0 || in.chanceRoll() >= 1
+                    || !Double.isFinite(in.itemRoll()) || in.itemRoll() < 0 || in.itemRoll() >= 1)
+                throw new IllegalArgumentException("Случайные значения должны принадлежать [0, 1)");
+            double chance = in.failureCount() >= in.guarantee() - 1 ? 1
                     : in.failureCount() >= in.start()
                     ? Math.min(1, in.baseChance() + (in.failureCount() - in.start() + 1) * in.stepChance())
                     : in.baseChance();

@@ -1,0 +1,176 @@
+test_P01_metrics_known_cohort (test_algorithms.AlgorithmTests.test_P01_metrics_known_cohort) ... ok
+test_P02_retention_mature_users_and_duplicate_sessions (test_algorithms.AlgorithmTests.test_P02_retention_mature_users_and_duplicate_sessions) ... ok
+test_P03_empty_cohort (test_algorithms.AlgorithmTests.test_P03_empty_cohort) ... ok
+test_P04_negative_spend (test_algorithms.AlgorithmTests.test_P04_negative_spend) ... FAIL
+test_P05_observation_window (test_algorithms.AlgorithmTests.test_P05_observation_window) ... FAIL
+test_P06_zero_spend_ratio_is_undefined (test_algorithms.AlgorithmTests.test_P06_zero_spend_ratio_is_undefined) ... FAIL
+test_P07_duplicate_install (test_algorithms.AlgorithmTests.test_P07_duplicate_install) ... FAIL
+test_P08_invalid_purchase (test_algorithms.AlgorithmTests.test_P08_invalid_purchase) ... 
+  test_P08_invalid_purchase (test_algorithms.AlgorithmTests.test_P08_invalid_purchase) (amount=-1) ... FAIL
+  test_P08_invalid_purchase (test_algorithms.AlgorithmTests.test_P08_invalid_purchase) (amount=nan) ... FAIL
+  test_P08_invalid_purchase (test_algorithms.AlgorithmTests.test_P08_invalid_purchase) (amount=inf) ... FAIL
+test_P09_critical_path_and_slack (test_algorithms.AlgorithmTests.test_P09_critical_path_and_slack) ... ok
+test_P10_cycle (test_algorithms.AlgorithmTests.test_P10_cycle) ... ok
+test_P11_unknown_predecessor_and_zero_duration (test_algorithms.AlgorithmTests.test_P11_unknown_predecessor_and_zero_duration) ... ok
+test_P12_empty_graph (test_algorithms.AlgorithmTests.test_P12_empty_graph) ... ok
+test_P13_knapsack_against_exhaustive_search (test_algorithms.AlgorithmTests.test_P13_knapsack_against_exhaustive_search) ... ok
+test_P14_negative_capacity (test_algorithms.AlgorithmTests.test_P14_negative_capacity) ... ERROR
+test_P15_greedy_zero_cost (test_algorithms.AlgorithmTests.test_P15_greedy_zero_cost) ... ERROR
+test_P16_guarantee_and_counter (test_algorithms.AlgorithmTests.test_P16_guarantee_and_counter) ... ok
+test_P17_invalid_reward_weights (test_algorithms.AlgorithmTests.test_P17_invalid_reward_weights) ... 
+  test_P17_invalid_reward_weights (test_algorithms.AlgorithmTests.test_P17_invalid_reward_weights) (items=[('R', nan)]) ... FAIL
+  test_P17_invalid_reward_weights (test_algorithms.AlgorithmTests.test_P17_invalid_reward_weights) (items=[('R', inf)]) ... FAIL
+test_P18_invalid_drop_parameters (test_algorithms.AlgorithmTests.test_P18_invalid_drop_parameters) ... 
+  test_P18_invalid_drop_parameters (test_algorithms.AlgorithmTests.test_P18_invalid_drop_parameters) (kwargs={'counter': -1}) ... FAIL
+  test_P18_invalid_drop_parameters (test_algorithms.AlgorithmTests.test_P18_invalid_drop_parameters) (kwargs={'counter': 0, 'base': 1.1}) ... FAIL
+  test_P18_invalid_drop_parameters (test_algorithms.AlgorithmTests.test_P18_invalid_drop_parameters) (kwargs={'counter': 0, 'guarantee': 0}) ... FAIL
+  test_P18_invalid_drop_parameters (test_algorithms.AlgorithmTests.test_P18_invalid_drop_parameters) (kwargs={'counter': 0, 'step': -1}) ... FAIL
+test_P19_weight_boundary (test_algorithms.AlgorithmTests.test_P19_weight_boundary) ... ok
+test_P20_leaderboard_against_sort (test_algorithms.AlgorithmTests.test_P20_leaderboard_against_sort) ... ok
+test_P21_leaderboard_ties (test_algorithms.AlgorithmTests.test_P21_leaderboard_ties) ... ok
+test_P22_leaderboard_empty_and_nonpositive_k (test_algorithms.AlgorithmTests.test_P22_leaderboard_empty_and_nonpositive_k) ... ok
+
+======================================================================
+ERROR: test_P14_negative_capacity (test_algorithms.AlgorithmTests.test_P14_negative_capacity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 98, in test_P14_negative_capacity
+    sprint.knapsack([], -1)
+  File "C:\Users\Дмитрий\Desktop\учебная практика\algorithms\a3_sprint_knapsack.py", line 21, in knapsack
+    return best[capacity], result, capacity - hours
+           ~~~~^^^^^^^^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_P15_greedy_zero_cost (test_algorithms.AlgorithmTests.test_P15_greedy_zero_cost)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 102, in test_P15_greedy_zero_cost
+    sprint.greedy([('A', 0, 10)], 10)
+  File "C:\Users\Дмитрий\Desktop\учебная практика\algorithms\a3_sprint_knapsack.py", line 24, in greedy
+    ordered = sorted(items, key=lambda item: item[2] / item[1], reverse=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Дмитрий\Desktop\учебная практика\algorithms\a3_sprint_knapsack.py", line 24, in <lambda>
+    ordered = sorted(items, key=lambda item: item[2] / item[1], reverse=True)
+                                             ~~~~~~~~^~~~~~~~~
+ZeroDivisionError: division by zero
+
+======================================================================
+FAIL: test_P04_negative_spend (test_algorithms.AlgorithmTests.test_P04_negative_spend)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 36, in test_P04_negative_spend
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_P05_observation_window (test_algorithms.AlgorithmTests.test_P05_observation_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 42, in test_P05_observation_window
+    self.assertEqual(result['arpu'], 100)
+AssertionError: 130.0 != 100
+
+======================================================================
+FAIL: test_P06_zero_spend_ratio_is_undefined (test_algorithms.AlgorithmTests.test_P06_zero_spend_ratio_is_undefined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 47, in test_P06_zero_spend_ratio_is_undefined
+    self.assertIsNone(result['roi'])
+AssertionError: inf is not None
+
+======================================================================
+FAIL: test_P07_duplicate_install (test_algorithms.AlgorithmTests.test_P07_duplicate_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 50, in test_P07_duplicate_install
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_P08_invalid_purchase (test_algorithms.AlgorithmTests.test_P08_invalid_purchase) (amount=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 55, in test_P08_invalid_purchase
+    with self.subTest(amount=amount), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_P08_invalid_purchase (test_algorithms.AlgorithmTests.test_P08_invalid_purchase) (amount=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 55, in test_P08_invalid_purchase
+    with self.subTest(amount=amount), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_P08_invalid_purchase (test_algorithms.AlgorithmTests.test_P08_invalid_purchase) (amount=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 55, in test_P08_invalid_purchase
+    with self.subTest(amount=amount), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_P17_invalid_reward_weights (test_algorithms.AlgorithmTests.test_P17_invalid_reward_weights) (items=[('R', nan)])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 113, in test_P17_invalid_reward_weights
+    with self.subTest(items=items), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_P17_invalid_reward_weights (test_algorithms.AlgorithmTests.test_P17_invalid_reward_weights) (items=[('R', inf)])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 113, in test_P17_invalid_reward_weights
+    with self.subTest(items=items), self.assertRaises(ValueError):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_P18_invalid_drop_parameters (test_algorithms.AlgorithmTests.test_P18_invalid_drop_parameters) (kwargs={'counter': -1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 120, in test_P18_invalid_drop_parameters
+    with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_P18_invalid_drop_parameters (test_algorithms.AlgorithmTests.test_P18_invalid_drop_parameters) (kwargs={'counter': 0, 'base': 1.1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 120, in test_P18_invalid_drop_parameters
+    with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_P18_invalid_drop_parameters (test_algorithms.AlgorithmTests.test_P18_invalid_drop_parameters) (kwargs={'counter': 0, 'guarantee': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 120, in test_P18_invalid_drop_parameters
+    with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_P18_invalid_drop_parameters (test_algorithms.AlgorithmTests.test_P18_invalid_drop_parameters) (kwargs={'counter': 0, 'step': -1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Дмитрий\Desktop\учебная практика\tests\test_algorithms.py", line 120, in test_P18_invalid_drop_parameters
+    with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.021s
+
+FAILED (failures=13, errors=2)
